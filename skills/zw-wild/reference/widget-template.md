@@ -4,15 +4,15 @@ The zoomable mermaid widget template. `wildify.py new` fills its diagram, classe
 
 > ⚠ PHOTOSENSITIVITY WARNING: wild output has flashing and flickering light, colour cycling and fast motion. It can trigger seizures in people with photosensitive epilepsy, and it gets much stronger with more than one wild thing open at once. Keep the warning and the «I understand» step in anything made from this.
 
-Generated from `assets/widget-template.html` for the copy of zw-wild that carries its code as Markdown. Part of zw-wild (Rook, with Claudia, 2026); the code is AGPL-3.0.
+Generated from `assets/widget-template.html` for the copy of zw-wild that carries its code as Markdown. From 0.5.1 its mermaid loader differs from the code-file copy on purpose: this one fetches no code. Part of zw-wild (Rook, with Claudia, 2026); the code is AGPL-3.0.
 
 ```html
 <!-- zw-wild widget template: a zoomable mermaid diagram with two deep palettes (A and B), scroll-wheel zoom at the
      cursor, drag to pan, the +, -, 1:1 and fit buttons, double-click to fit. Fill it with «wildify.py new», or by hand:
      change only the diagram source (const body), the class lines (const classes), the render id and the legend line.
-     Zoom resizes the SVG itself, so text stays sharp at any scale. Mermaid loads from esm.sh, as in the Claude app; a
-     copy at ../devtools/vendor/mermaid/mermaid.min.js is tried when that fails, and with neither the diagram shows its
-     source. Part of zw-wild (Rook, with Claudia, 2026), AGPL-3.0. -->
+     Zoom resizes the SVG itself, so text stays sharp at any scale. MERMAID SLOT: this template fetches no code. It
+     draws with a mermaid already on the page (add one as mermaid's own docs at mermaid.js.org describe), then a copy at
+     ../devtools/vendor/mermaid/mermaid.min.js; with neither, the diagram shows its source. Part of zw-wild (Rook, with Claudia, 2026), AGPL-3.0. -->
 <style>
   .pal { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 8px; border: 0.5px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; }
   .pal.on { color: var(--text-primary); border-color: var(--border-stronger); background: var(--surface-1); }
@@ -39,10 +39,10 @@ Generated from `assets/widget-template.html` for the copy of zw-wild that carrie
 <div style="margin:6px 0 0; font-size:12px; color:var(--text-secondary);">scroll wheel zooms at the cursor · drag pans · double-click resets to fit · LEGEND LINE PER DIAGRAM</div>
 <script type="module">
 let mermaid;
-try { mermaid = (await import('https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs')).default; }
+try { mermaid = window.mermaid; if (!mermaid) throw new Error('MERMAID SLOT: no mermaid on the page'); }   // fetches nothing
 catch (e1) {
   try { mermaid = await new Promise((ok, no) => { const sc = document.createElement('script'); sc.onload = () => ok(window.mermaid); sc.onerror = no; sc.src = '../devtools/vendor/mermaid/mermaid.min.js'; document.head.appendChild(sc); }); }
-  catch (e2) { document.getElementById('hud').textContent = 'mermaid not loaded: no internet, no vendored copy'; }
+  catch (e2) { document.getElementById('hud').textContent = 'mermaid not on the page, no local copy: see the MERMAID SLOT note'; }
 }
 await document.fonts.ready;
 if (mermaid) mermaid.initialize({

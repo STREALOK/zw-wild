@@ -1,4 +1,4 @@
-# zw-wild 0.5.0
+# zw-wild 0.5.1
 
 > **⚠ PHOTOSENSITIVITY WARNING ⚠**
 >
@@ -22,11 +22,11 @@ By Rook, with Claudia, 2026. ZW = Zone Walkers. Its home: https://github.com/STR
 
 ## Try it: three examples
 
-No account, key or sign-in is needed, and there is no service to test against: everything happens in your own conversation and folder (the diagram widget loads the mermaid library from esm.sh to draw itself).
+No account, key or sign-in is needed, and there is no service to test against: everything happens in your own conversation and folder (the diagram widget fetches no code: it draws with a mermaid library already on the page; mermaid's own docs at mermaid.js.org say how to add one).
 
 1. **A diagram.** `/zw-wild:wild a flowchart of how a pull request gets reviewed and merged`. Claude draws it as a zoomable mermaid widget and writes its wild twin beside it (`NAME.html` and `NAME-wild.html`): stars behind it, light running along every link, a wild button.
 2. **A web page.** `Make this page wild: C:\my-site\index.html`. Claude writes `index-wild.html` beside it, with stars, embers, a fire glow and a Wild switch; `index.html` stays as it was.
-3. **A picture.** `Turn this picture into a living painting: C:\my-pictures\harbour.png`. Claude looks at the picture first, places a light on each thing in it, and writes `harbour-living.html`: lights that breathe, a caption for each thing on hover and in a tour, and, once Wild is on, flares and embers.
+3. **A picture.** `Turn this picture into a living painting:` and the path of a picture on your machine. Claude looks at the picture first, places a light on each thing in it, and writes a `-living.html` page named after the picture: lights that breathe, a caption for each thing on hover and in a tour, and, once Wild is on, flares and embers.
 
 Each one opens with the photosensitivity warning and stays calm until you press «I understand».
 
@@ -59,7 +59,7 @@ Use one route at a time, never both.
 
 - It has no hooks, so nothing fires on its own.
 - In the directory version it never runs code: Claude builds wild files by copying the blocks in `reference/`.
-- It collects no data and calls nothing on the network. The one exception is the widget template, which loads the mermaid library from esm.sh; if that fails, it tries a local copy at `../devtools/vendor/mermaid/mermaid.min.js` beside the widget file, if one is there.
+- It collects no data and calls nothing on the network. The widget template fetches no code either: it draws with a mermaid library already on the page, or a local copy at `../devtools/vendor/mermaid/mermaid.min.js` beside the widget file, if one is there.
 - It never writes over a file it did not make: the tool's `--update` refreshes only a living painting the tool made itself.
 - Everything honours `prefers-reduced-motion`.
 
